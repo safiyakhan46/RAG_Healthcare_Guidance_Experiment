@@ -55,23 +55,36 @@ NLI evidence support & contradiction, citations → paired statistics
 
 ## Results
 
-**Pilot run: n = ⟨20⟩ questions.** Treat these as directional; the full run uses n = ⟨100⟩.
+**Pilot run: n = 20 questions.** Treat these as directional; a full run with n = 100 is planned.
 
 | Metric | Closed-book | RAG | RAG, source removed |
 |---|---|---|---|
-| Semantic similarity | ⟨ ⟩ | ⟨ ⟩ | ⟨ ⟩ |
-| ROUGE-L F1 | ⟨ ⟩ | ⟨ ⟩ | ⟨ ⟩ |
-| Evidence support rate | ⟨ ⟩ | ⟨ ⟩ | ⟨ ⟩ |
-| Contradiction rate | ⟨ ⟩ | ⟨ ⟩ | ⟨ ⟩ |
-| Faithfulness to passages | n/a | ⟨ ⟩ | ⟨ ⟩ |
-| Abstention rate | ⟨ ⟩ | ⟨ ⟩ | ⟨ ⟩ |
-| Citation rate | n/a | ⟨ ⟩ | ⟨ ⟩ |
+| Semantic similarity | 0.760 | 0.816 | 0.697 |
+| ROUGE-L F1 | 0.182 | 0.281 | 0.165 |
+| Evidence support rate | 9.2% | 31.3% | 15.5% |
+| Contradiction rate | 1.2% | 0.0% | 12.5% |
+| Faithfulness to passages | n/a | 39.8% | 23.2% |
+| Abstention rate | 0% | 0% | 15% |
+| Citation rate | n/a | 50% | 50% |
 
-Retrieval Recall@3 (reference document in the top 3): **⟨ ⟩%**
+Retrieval Recall@3 (reference document in the top 3): **70%** (14 of 20 questions). In condition C it is 0% by design.
 
 ![Results](results.png)
 
-<!-- Paste stat_tests.csv here: mean difference, 95% CI and Holm-adjusted p for each metric. -->
+**Paired comparisons against closed-book** (n = 20; paired bootstrap 95% CI; Wilcoxon signed-rank, Holm-adjusted across 8 tests)
+
+| Metric | Comparison | Mean difference | 95% CI | Holm p |
+|---|---|---|---|---|
+| Semantic similarity | RAG | +0.056 | 0.015 to 0.098 | 0.107 |
+| ROUGE-L F1 | RAG | +0.098 | 0.040 to 0.162 | **0.039** |
+| Evidence support rate | RAG | +22.2 pp | 7.8 to 39.0 | 0.107 |
+| Contradiction rate | RAG | −1.3 pp | −3.8 to 0.0 | 0.692 |
+| Semantic similarity | RAG, source removed | −0.063 | −0.152 to 0.015 | 0.692 |
+| ROUGE-L F1 | RAG, source removed | −0.017 | −0.053 to 0.025 | 0.487 |
+| Evidence support rate | RAG, source removed | +6.3 pp | −3.3 to 18.5 | 0.692 |
+| Contradiction rate | RAG, source removed | +11.3 pp | −1.3 to 26.3 | 0.563 |
+
+Only the ROUGE-L gain survives Holm correction at this sample size.
 
 ## What the examples show
 
@@ -94,10 +107,11 @@ On D-2-hydroxyglutaric aciduria, the RAG answer reproduced the reference symptom
 
 ## Findings
 
-<!-- Rewrite once the full-run numbers are in. -->
-1. **H1 (accuracy):** ⟨supported / partly supported / not supported⟩. RAG changed semantic similarity by ⟨ ⟩ (95% CI ⟨ ⟩ to ⟨ ⟩).
-2. **H2 (evidence support):** ⟨ ⟩. Support rate changed by ⟨ ⟩ percentage points; contradiction rate by ⟨ ⟩.
-3. **Robustness:** with the source document removed, the gain ⟨shrank to / held at⟩ ⟨ ⟩, showing how much of RAG's benefit depends on retrieving the exact source.
+Pilot findings (n = 20); these will be updated after the full run.
+
+1. **H1 (accuracy): partly supported.** RAG raised semantic similarity by 0.056 (95% CI 0.015 to 0.098) and ROUGE-L by 0.098 (0.040 to 0.162). Only the ROUGE-L gain stays significant after Holm correction.
+2. **H2 (evidence support): directionally supported, not significant after correction.** Support rate rose by 22.2 percentage points (95% CI 7.8 to 39.0); contradiction rate fell by 1.3 points, from an already low 1.2%.
+3. **Robustness:** with the source document removed, the accuracy gain disappeared (semantic similarity −0.063 vs closed-book), contradictions rose to 12.5%, and the model abstained on 15% of questions. Most of RAG's benefit in this pilot depends on retrieving the exact source.
 4. **Retrieval helps most when the model would otherwise invent an answer, and least when the passages are dense or technical.** Grounding is not the same as understanding.
 
 ## Limitations
