@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+full_study/data/corpus.csv
+full_study/data/questions_frozen_*.csv

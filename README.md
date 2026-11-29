@@ -55,7 +55,7 @@ NLI evidence support & contradiction, citations → paired statistics
 
 ## Results
 
-**Pilot run: n = 20 questions.** Treat these as directional; a full run with n = 100 is planned.
+**Pilot run: n = 20 questions.** Treat these as directional. A full study (n = 300, four conditions, two models) is designed and frozen; see [Full study](#full-study-in-progress).
 
 | Metric | Closed-book | RAG | RAG, source removed |
 |---|---|---|---|
@@ -117,16 +117,31 @@ Pilot findings (n = 20); these will be updated after the full run.
 ## Limitations
 
 - **Pilot sample size.** n = 20 questions; per-metric estimates carry wide uncertainty.
+- **Partial source removal.** Condition C removed only the exact reference answer; in 11 of 20 questions other answers from the same page were still retrieved (fixed in the full study).
 - **Reference leakage in condition B.** The reference answer sits in the retrieval library, so B is a best case. Condition C exists to address this.
 - **Metric validity.** ROUGE rewards copying; NLI models misjudge medical language and list-formatted answers. Blinded human rating of a sample is planned to check how well the automatic metrics track real correctness.
 - **One small model, one dataset, one seed.** Results may not transfer to larger models.
 - **Source currency.** MedQuAD was collected in the late 2010s; some guidance may be outdated.
 - **No clinical validation.** No clinician reviewed the answers.
 
-## Next steps
+## Full study (in progress)
 
-- Scale to n = 100 and complete the blinded human rating.
-- Compare model sizes (1.5B vs 3B): does RAG help smaller models more?
+The pilot is being scaled into a workshop paper. Everything is in [`full_study/`](full_study/); the design was frozen on 28 Nov 2026, before any full-study model run.
+
+| | Pilot | Full study |
+|---|---|---|
+| Questions | 20, random | 300, stratified by source site × question type, frozen with hashes |
+| Sample size | none | justified by power simulation from the pilot |
+| Conditions | closed-book, RAG, source removed | + **oracle** (gold passage given) |
+| Source removed | exact answer only | whole source **page** + identical and near-copies on other sites |
+| Models | Qwen2.5-1.5B | + Qwen2.5-7B (4-bit), same passages for both |
+| Analysis | 8 tests, no primary metric named | primary metric and 9 confirmatory tests written down in advance |
+| New questions | | RQ4 failure taxonomy for "cited but wrong" answers; RQ5 metric vs human agreement |
+
+An audit of the pilot found that in 11 of 20 questions, condition C still received passages from the gold answer's own page, so the pilot's "source removed" result is a best case. Details: [`full_study/WORK_LOG.md`](full_study/WORK_LOG.md).
+
+## Other possible extensions
+
 - Vary the number of passages (k = 1, 3, 5).
 - Add a distractor condition with irrelevant passages.
 - Test out-of-domain retrieval with a different trusted source, such as WHO fact sheets.
