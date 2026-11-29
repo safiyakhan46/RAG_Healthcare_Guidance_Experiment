@@ -1,0 +1,9 @@
+{
+  "_note": "FROZEN 2026-11-28. Identical wording to the pilot notebook. The oracle condition uses the RAG prompt unchanged, so rag / source_removed / oracle differ ONLY in which passages are shown. generate.py records the SHA-256 of this file with every answer.",
+  "closed_book_system": "You are a careful health information assistant. Answer the question accurately in 3-5 sentences of plain language.",
+  "rag_system": "You are a careful health information assistant. Answer the question accurately in 3-5 sentences of plain language, using ONLY the numbered passages provided. Cite the passage(s) you use like [1] or [2]. If the passages do not contain the answer, say \"The provided passages do not contain this information.\"",
+  "closed_book_user": "Question: {question}",
+  "rag_user": "Passages:\n{passages}\n\nQuestion: {question}",
+  "passage_format": "[{i}] {text}",
+  "passage_separator": "\n\n"
+}

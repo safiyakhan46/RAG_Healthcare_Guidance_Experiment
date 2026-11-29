@@ -1,0 +1,31 @@
+{
+  "_note": "FROZEN on 2026-11-28 before any full-study model run. Any change after generation starts means re-running every condition (see ANALYSIS_PLAN.md, section 9).",
+  "SEED": 42,
+  "MEDQUAD_REPO": "https://github.com/abachaa/MedQuAD",
+  "MEDQUAD_COMMIT": "577bd37b96c02d1833b2c9eed2de9f96964e96cb",
+  "MEDQUAD_SUBSETS": ["1_CancerGov_QA", "2_GARD_QA", "3_GHR_QA", "4_MPlus_Health_Topics_QA", "5_NIDDK_QA", "6_NINDS_QA", "7_SeniorHealth_QA", "8_NHLBI_QA_XML", "9_CDC_QA"],
+  "EXCLUDED_SUBSETS_REASON": "10_MPlus_ADAM_QA, 11_MPlusDrugs_QA, 12_MPlusHerbsSupplements_QA have their answers removed for MedlinePlus copyright; not used.",
+  "REF_MIN_WORDS": 40,
+  "REF_MAX_WORDS": 300,
+  "N_QUESTIONS": 300,
+  "LEAKAGE_JACCARD": 0.5,
+  "LEAKAGE_SHINGLE": 5,
+  "MODELS": {
+    "small": {"id": "Qwen/Qwen2.5-1.5B-Instruct", "dtype": "float16", "quantization": null},
+    "large": {"id": "Qwen/Qwen2.5-7B-Instruct", "dtype": "float16", "quantization": "nf4-4bit"}
+  },
+  "FALLBACK_LARGE_MODEL": {"id": "Qwen/Qwen2.5-3B-Instruct", "dtype": "float16", "quantization": null},
+  "EMBED_MODEL": "BAAI/bge-small-en-v1.5",
+  "QUERY_PREFIX": "Represent this sentence for searching relevant passages: ",
+  "EVAL_EMBED": "sentence-transformers/all-MiniLM-L6-v2",
+  "NLI_MODEL": "cross-encoder/nli-deberta-v3-base",
+  "NLI_THRESHOLD": 0.5,
+  "TOP_K": 3,
+  "HIT_AT_K_REPORTED": [1, 3, 5, 10],
+  "CHUNK_WORDS": 120,
+  "CHUNK_OVERLAP": 30,
+  "MAX_NEW_TOKENS": 200,
+  "TEMPERATURE": 0,
+  "BATCH_SIZE": 8,
+  "CONDITIONS": ["closed_book", "rag", "source_removed", "oracle"]
+}
