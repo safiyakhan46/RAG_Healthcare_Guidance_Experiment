@@ -1,0 +1,43 @@
+{
+  "frozen_on": "2026-11-28",
+  "seed": 42,
+  "n": 300,
+  "eligible_pool": 9043,
+  "allocation": "sqrt-proportional over source x qtype cells",
+  "by_source": {
+    "GARD": 76,
+    "GHR": 67,
+    "NIDDK": 33,
+    "NINDS": 30,
+    "CancerGov": 25,
+    "NHLBI": 20,
+    "CDC": 19,
+    "MPlusHealthTopics": 16,
+    "NIHSeniorHealth": 14
+  },
+  "by_qtype": {
+    "information": 64,
+    "treatment": 44,
+    "symptoms": 37,
+    "inheritance": 21,
+    "causes": 21,
+    "exams and tests": 19,
+    "genetic changes": 18,
+    "susceptibility": 15,
+    "research": 14,
+    "outlook": 12,
+    "frequency": 12,
+    "prevention": 11,
+    "complications": 5,
+    "considerations": 4,
+    "stages": 2,
+    "support groups": 1
+  },
+  "max_share_source": 0.253,
+  "max_share_qtype": 0.213,
+  "questions_with_near_duplicates_removed": 45,
+  "corpus_content_sha256": "12f6445c0b39a281981cca748ce569e6046f77abe38052c599e9b551865f04d7",
+  "questions_sha256": "882cef263f77c8be461d2e941756beeb7fa70e64980346d84980cdb9c219e9d7",
+  "questions_content_sha256": "137bca5f14890da4fa11387748ce8f88023aa3b6b5cb9af46879a90423e0c9d9",
+  "_note": "questions_content_sha256 added 2026-11-30 (format-independent check); the question set itself is unchanged since 2026-11-28."
+}

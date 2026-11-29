@@ -1,0 +1,19 @@
+{
+  "medquad_commit": "577bd37b96c02d1833b2c9eed2de9f96964e96cb",
+  "answered_pairs": 16407,
+  "unique_answers_indexed": 15809,
+  "pages": 5486,
+  "by_source": {
+    "GHR": 5430,
+    "GARD": 5389,
+    "NIDDK": 1192,
+    "NINDS": 1088,
+    "MPlusHealthTopics": 981,
+    "NIHSeniorHealth": 769,
+    "CancerGov": 729,
+    "NHLBI": 559,
+    "CDC": 270
+  },
+  "corpus_sha256": "82637cee5e5014cc2fddb8b41d77c88455038b1358aed048ab615a91b8767d88",
+  "corpus_content_sha256": "12f6445c0b39a281981cca748ce569e6046f77abe38052c599e9b551865f04d7"
+}
